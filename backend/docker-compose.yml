@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  order-service:
+    build:
+      context: .
+      dockerfile: order-service/Dockerfile
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+
+  restaurant-service:
+    build:
+      context: .
+      dockerfile: restaurant-service/Dockerfile
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+
+  delivery-service:
+    build:
+      context: .
+      dockerfile: delivery-service/Dockerfile
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
